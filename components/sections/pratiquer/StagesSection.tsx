@@ -1,20 +1,18 @@
 import Link from "next/link"
-import { getStagesVacances, getStagesDimanche } from "@/lib/sanity/queries"
+import { getStagesVacances, getStagesDimanche, getStagesMensuels } from "@/lib/sanity/queries"
 import { Reveal, RevealList, RevealItem } from "@/components/ui/Reveal"
 
-// Stages mensuels adultes — les dates passées disparaissent automatiquement
-const STAGES_MENSUELS = [
-  { iso: "2027-01-17", label: "17 janvier 2027" },
-  { iso: "2027-02-14", label: "14 février 2027" },
-  { iso: "2027-03-14", label: "14 mars 2027" },
-]
+function formatDate(iso: string) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("fr-FR", {
+    day: "numeric", month: "long", year: "numeric",
+  })
+}
 
 export default async function StagesSection() {
-  const today = new Date().toISOString().slice(0, 10)
-  const stagesMensuels = STAGES_MENSUELS.filter((s) => s.iso >= today)
-  const [vacances, dimanche] = await Promise.all([
+  const [vacances, dimanche, stagesMensuels] = await Promise.all([
     getStagesVacances(),
     getStagesDimanche(),
+    getStagesMensuels(),
   ])
 
   return (
@@ -144,7 +142,7 @@ export default async function StagesSection() {
                   expérimenter et créer librement.
                 </p>
                 <p className="font-news text-[15px] md:text-[17px] leading-[1.55] mt-4 max-w-[640px] text-ink/85">
-                  Tous niveaux, débutant·es et initié·es. Durée : 2h30.
+                  Tous niveaux, débutant·es et initié·es. Durée : 2h30, horaires au choix.
                 </p>
               </div>
 
@@ -157,7 +155,7 @@ export default async function StagesSection() {
                     Tarif
                   </p>
                   <p className="font-archivo-black text-[26px] md:text-[28px] leading-none mt-3">
-                    70 €
+                    {stagesMensuels[0].tarif} €
                   </p>
                   <p className="font-mono text-[9px] md:text-[10px] tracking-[0.15em] uppercase opacity-70 mt-1">
                     par personne
@@ -172,7 +170,7 @@ export default async function StagesSection() {
                   <div className="mt-3 space-y-2">
                     {stagesMensuels.map((s, i) => (
                       <div
-                        key={s.iso}
+                        key={s._id}
                         className={`flex items-baseline justify-between text-[13px] md:text-[14px] ${
                           i < stagesMensuels.length - 1
                             ? "border-b border-ink/10 pb-2"
@@ -180,10 +178,10 @@ export default async function StagesSection() {
                         }`}
                       >
                         <span className="font-archivo font-semibold text-ink">
-                          Dim. {s.label}
+                          Dim. {formatDate(s.date)}
                         </span>
-                        <span className="font-mono text-[10px] md:text-[11px] tracking-[0.1em] text-mute shrink-0 ml-3">
-                          11h / 13h30
+                        <span className="font-mono text-[10px] md:text-[11px] tracking-[0.1em] text-mute shrink-0 ml-3 text-right">
+                          {s.creneaux.join(" · ")}
                         </span>
                       </div>
                     ))}

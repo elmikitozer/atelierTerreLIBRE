@@ -5,6 +5,7 @@ import { coursEnfants }      from './coursEnfants'
 import { coursAdultes }      from './coursAdultes'
 import { stageVacances }     from './stageVacances'
 import { stageDimanche }     from './stageDimanche'
+import { stageMensuel }      from './stageMensuel'
 import { tarifsEvenements }  from './tarifsEvenements'
 import { galerie }           from './galerie'
 
@@ -16,6 +17,7 @@ export const schemaTypes = [
   coursAdultes,
   stageVacances,
   stageDimanche,
+  stageMensuel,
   tarifsEvenements,
   galerie,
 ]

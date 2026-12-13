@@ -111,6 +111,25 @@ export async function getStagesDimanche(): Promise<StageDimanche[]> {
   )
 }
 
+export type StageMensuel = {
+  _id: string
+  date: string // AAAA-MM-JJ
+  creneaux: string[]
+  tarif: number
+}
+
+// Seulement les stages à venir, du plus proche au plus lointain
+export async function getStagesMensuels(): Promise<StageMensuel[]> {
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
+  return sanityClient.fetch<StageMensuel[]>(
+    `*[_type == "stageMensuel" && date >= $today] | order(date asc){
+      _id, date, creneaux, tarif
+    }`,
+    { today },
+    { next: { revalidate: 60 } }
+  )
+}
+
 export type TarifsEvenements = {
   anniversaireBase: number
   anniversaireSeuilEnfants: number

@@ -28,6 +28,7 @@ export default defineConfig({
           S.divider(),
           S.documentTypeListItem('stageVacances').title('Stages vacances'),
           S.documentTypeListItem('stageDimanche').title('Stages dimanche'),
+          S.documentTypeListItem('stageMensuel').title('Stages mensuels adultes'),
           S.divider(),
           S.documentTypeListItem('galerie').title('Galerie photo'),
         ]),
