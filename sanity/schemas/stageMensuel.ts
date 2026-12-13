@@ -29,7 +29,7 @@ export const stageMensuel = defineType({
       title: 'Créneaux',
       type: 'array',
       of: [{ type: 'string' }],
-      description: 'Un créneau par ligne. Ex : "11h / 13h30"',
+      description: 'Une heure de début par ligne. Ex : "11h" puis "13h30"',
       validation: (R) => R.required().min(1),
     }),
     defineField({

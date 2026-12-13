@@ -181,7 +181,7 @@ export default async function StagesSection() {
                           Dim. {formatDate(s.date)}
                         </span>
                         <span className="font-mono text-[10px] md:text-[11px] tracking-[0.1em] text-mute shrink-0 ml-3 text-right">
-                          {s.creneaux.join(" · ")}
+                          {s.creneaux.join(" ou ")}
                         </span>
                       </div>
                     ))}
