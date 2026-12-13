@@ -2,7 +2,16 @@ import Link from "next/link"
 import { getStagesVacances, getStagesDimanche } from "@/lib/sanity/queries"
 import { Reveal, RevealList, RevealItem } from "@/components/ui/Reveal"
 
+// Stages mensuels adultes — les dates passées disparaissent automatiquement
+const STAGES_MENSUELS = [
+  { iso: "2027-01-17", label: "17 janvier 2027" },
+  { iso: "2027-02-14", label: "14 février 2027" },
+  { iso: "2027-03-14", label: "14 mars 2027" },
+]
+
 export default async function StagesSection() {
+  const today = new Date().toISOString().slice(0, 10)
+  const stagesMensuels = STAGES_MENSUELS.filter((s) => s.iso >= today)
   const [vacances, dimanche] = await Promise.all([
     getStagesVacances(),
     getStagesDimanche(),
@@ -112,6 +121,88 @@ export default async function StagesSection() {
           </div>
         </section>
       </Reveal>
+
+      {/* ── Stages mensuels adultes ─────────────────── */}
+      {stagesMensuels.length > 0 && (
+        <Reveal>
+          <section className="px-5 md:px-12 py-12 md:py-16 border-b border-ink/10">
+            <div className="md:grid md:grid-cols-12 md:gap-10 md:items-start">
+
+              {/* Texte */}
+              <div className="md:col-span-7">
+                <p className="font-mono text-[10px] md:text-[11px] tracking-[0.22em] uppercase text-mute">
+                  Adultes
+                </p>
+                <h2
+                  className="font-archivo-black leading-[0.9] tracking-tight text-ink mt-3"
+                  style={{ fontSize: "clamp(2.5rem, 9vw, 6.5rem)" }}
+                >
+                  stages <span className="italic">mensuels.</span>
+                </h2>
+                <p className="font-news text-[17px] md:text-[20px] leading-[1.45] mt-6 max-w-[640px] text-ink">
+                  Un dimanche pour découvrir ou approfondir la pratique de la céramique,
+                  expérimenter et créer librement.
+                </p>
+                <p className="font-news text-[15px] md:text-[17px] leading-[1.55] mt-4 max-w-[640px] text-ink/85">
+                  Tous niveaux, débutant·es et initié·es. Durée : 2h30.
+                </p>
+              </div>
+
+              {/* Cartes */}
+              <div className="md:col-span-5 mt-8 md:mt-0 space-y-3">
+
+                {/* Tarif */}
+                <div className="bg-ink text-accent rounded-sm p-5">
+                  <p className="font-mono text-[9px] md:text-[10px] tracking-[0.22em] uppercase opacity-70">
+                    Tarif
+                  </p>
+                  <p className="font-archivo-black text-[26px] md:text-[28px] leading-none mt-3">
+                    70 €
+                  </p>
+                  <p className="font-mono text-[9px] md:text-[10px] tracking-[0.15em] uppercase opacity-70 mt-1">
+                    par personne
+                  </p>
+                </div>
+
+                {/* Dates */}
+                <div className="bg-white border border-ink/10 rounded-sm p-5">
+                  <p className="font-mono text-[9px] md:text-[10px] tracking-[0.22em] uppercase text-mute">
+                    Prochaines dates
+                  </p>
+                  <div className="mt-3 space-y-2">
+                    {stagesMensuels.map((s, i) => (
+                      <div
+                        key={s.iso}
+                        className={`flex items-baseline justify-between text-[13px] md:text-[14px] ${
+                          i < stagesMensuels.length - 1
+                            ? "border-b border-ink/10 pb-2"
+                            : ""
+                        }`}
+                      >
+                        <span className="font-archivo font-semibold text-ink">
+                          Dim. {s.label}
+                        </span>
+                        <span className="font-mono text-[10px] md:text-[11px] tracking-[0.1em] text-mute shrink-0 ml-3">
+                          11h / 13h30
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* CTA */}
+                <Link
+                  href="/contact"
+                  className="block bg-ink text-accent rounded-full text-center font-manrope font-semibold text-[13px] md:text-[14px] py-3.5 hover:opacity-80 transition-opacity"
+                >
+                  Réserver un stage mensuel →
+                </Link>
+
+              </div>
+            </div>
+          </section>
+        </Reveal>
+      )}
 
       {/* ── Stages vacances ─────────────────────────── */}
       <section className="px-5 md:px-12 py-12 md:py-16 bg-accent border-b border-ink/10">
